@@ -1,4 +1,4 @@
-## Table 5.3: Judge Strictness Distribution
+## Judge Strictness Distribution
 
 | judge_key | judge_name | avg_score_given | median_score_given | std | total_judgments | min_given | max_given |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -6,9 +6,9 @@ What this does (all from data/peer_matrix, 286 evals):
   1. Reproduces the 8 family-aggregated bias numbers reported in the paper/post.
   2. Applies the Bonferroni correction (one-sided = published method, plus a
      two-sided sensitivity) and prints which families survive.
-  3. Rewrites results/table_5_5_family_bias.{md,csv} using the CANONICAL
+  3. Rewrites results/family_bias.{md,csv} using the CANONICAL
      family map, so no judge is labelled "unknown".
-  4. Writes results/table_5_5_family_bias_aggregated.md (the 8 numbers + CIs
+  4. Writes results/family_bias_aggregated.md (the 8 numbers + CIs
      + Bonferroni) and a top-level VERIFICATION.md documenting the reproduction.
 
 Usage:
@@ -36,10 +36,10 @@ agg = bootstrap_family_bias(evals_sa)
 evals_ex = load_eval_data(DATA_DIR)
 bias_rows = generate_self_bias_analysis(evals_ex)
 n_unknown = sum(1 for r in bias_rows if r["family"] == "unknown")
-write_csv(bias_rows, os.path.join(PT, "table_5_5_family_bias.csv"))
-write_markdown_table(bias_rows, os.path.join(PT, "table_5_5_family_bias.md"),
-                     title="Table 5.5: Same-Family Rating Bias (per judge)")
-print(f"\nRegenerated per-judge table_5_5: {len(bias_rows)} judges, {n_unknown} still 'unknown'.")
+write_csv(bias_rows, os.path.join(PT, "family_bias.csv"))
+write_markdown_table(bias_rows, os.path.join(PT, "family_bias.md"),
+                     title="Same-Family Rating Bias (per judge)")
+print(f"\nRegenerated per-judge family_bias: {len(bias_rows)} judges, {n_unknown} still 'unknown'.")
 
 # ── 4. Aggregated markdown table + VERIFICATION.md ──
 bonf_alpha = 0.05 / len(agg)
@@ -50,7 +50,7 @@ def _p(row, key, floor_key):
 
 
 lines = [
-    "## Table 5.5a: Same-Family Rating Bias — family-aggregated (frozen dataset)",
+    "## Same-Family Rating Bias — family-aggregated (frozen dataset)",
     "",
     f"Bootstrap CIs, 10,000 resamples, seed=42. Bonferroni corrected alpha = "
     f"0.05/{len(agg)} = {bonf_alpha:.5f}.",
@@ -76,7 +76,7 @@ lines += [
     f"is the swing family — it passes one-sided (p=0.0054) but fails two-sided (p=0.0108).",
     "",
 ]
-with open(os.path.join(PT, "table_5_5_family_bias_aggregated.md"), "w") as f:
+with open(os.path.join(PT, "family_bias_aggregated.md"), "w") as f:
     f.write("\n".join(lines) + "\n")
 
 with open(os.path.join(REPO, "VERIFICATION.md"), "w") as f:
@@ -93,11 +93,11 @@ with open(os.path.join(REPO, "VERIFICATION.md"), "w") as f:
         f"Bonferroni (alpha = 0.05/{len(agg)} = {bonf_alpha:.5f}): "
         f"**{surv_one}/8 survive one-sided** (the published method; OpenAI fails), "
         f"**{surv_two}/8 survive two-sided** (MiniMax also drops). "
-        "See `results/table_5_5_family_bias_aggregated.md`.\n\n"
-        "Note: the per-judge `table_5_5_family_bias.{md,csv}` previously showed many "
+        "See `results/family_bias_aggregated.md`.\n\n"
+        "Note: the per-judge `family_bias.{md,csv}` previously showed many "
         "judges as `family = unknown` because of a truncated family map in "
         "`extract_multivac_data.py`; that map is now the canonical one shared with "
         "`statistical_analysis.py`.\n"
     )
-print("\nWrote results/table_5_5_family_bias_aggregated.md and VERIFICATION.md")
+print("\nWrote results/family_bias_aggregated.md and VERIFICATION.md")
 print(f"Bonferroni survival: one-sided {surv_one}/{len(agg)}, two-sided {surv_two}/{len(agg)}")

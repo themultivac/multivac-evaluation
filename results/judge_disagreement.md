@@ -1,4 +1,4 @@
-## Table 5.4: Judge Disagreement by Category
+## Judge Disagreement by Category
 
 | category | avg_judge_disagreement_std | median_disagreement_std | sample_count |
 | --- | --- | --- | --- |

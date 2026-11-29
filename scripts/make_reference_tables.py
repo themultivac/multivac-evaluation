@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """
-Generate appendix content (Tables A / C / E) from the frozen peer-matrix data.
-No API calls -- frozen data only. Emits LaTeX fragments to results/ and prints
-diagnostics (distinct-family count, duplicate display names) used by the consistency read.
+Generate reference tables from the frozen peer-matrix data, as Markdown in results/:
+  model_list.md                every model configuration, with counts and mean score
+  dimension_means_by_model.md  per-model dimension means (models with >=100 judgments)
+  score_matrix_example.md      the full judge-by-respondent matrix of one evaluation
+No API calls -- frozen data only. Also prints diagnostics (distinct-family count,
+duplicate display names).
 """
 import json, glob, os, re
 from collections import defaultdict
@@ -28,8 +31,8 @@ def fam(key):
             return f
     return "UNMAPPED"
 
-def latex_escape(s):
-    return s.replace("&", "\\&").replace("%", "\\%").replace("_", "\\_")
+def md(s):
+    return str(s).replace("|", "\\|")
 
 def main():
     evals_of = defaultdict(set)          # key -> set(eval ids) via models_used
@@ -77,19 +80,18 @@ def main():
     if "UNMAPPED" in fams:
         print("UNMAPPED KEYS:", fams["UNMAPPED"])
 
-    # ---- App A longtable ----
-    a = [r"\footnotesize", r"\begin{longtable}{llrrrp{3.0cm}}", r"\caption{Complete model list (55 model configurations "
-         r"from \texttt{models\_used}, 50 distinct by display name). Mean is the received composite score with genuine "
-         r"zero-scores included; \emph{n/a} marks roster configurations that produced no parseable "
-         r"judgment in the frozen data (issued and received none). Judg.\ given counts non-self judgments "
-         r"a model issued as judge, zero-scores included, and can therefore exceed the scored-judgment "
-         r"counts underlying the judge-leniency means in \S5.3 (e.g.\ Mistral Small Creative: 423 issued, "
-         r"422 scored). Parameter counts are omitted: the repository records them only for the open "
-         r"$\leq$32B pool, not for the proprietary majority.}\label{tab:models}\\",
-         r"\toprule", r"Family & Model & Evals & Judg.\ given & Mean & Categories \\", r"\midrule",
-         r"\endfirsthead", r"\toprule",
-         r"Family & Model & Evals & Judg.\ given & Mean & Categories \\", r"\midrule",
-         r"\endhead", r"\midrule", r"\endfoot", r"\bottomrule", r"\endlastfoot"]
+    # ---- model list ----
+    a = ["## Model list", "",
+         "All 55 model configurations in `models_used` (50 distinct by display name). Mean is the "
+         "received composite score with genuine zero-scores included; *n/a* marks roster "
+         "configurations that produced no parseable judgment in the frozen data (issued and received "
+         "none). Judgments given counts the non-self judgments a model issued as judge, zero-scores "
+         "included, so it can exceed the scored-judgment counts behind the judge-leniency means "
+         "(e.g. Mistral Small Creative: 423 issued, 422 scored). Parameter counts are omitted: the "
+         "repository records them only for the open ≤32B pool, not for the proprietary majority.",
+         "",
+         "| Family | Model | Evals | Judgments given | Mean | Categories |",
+         "| --- | --- | ---: | ---: | ---: | --- |"]
     CATABBR = {"code": "code", "reasoning": "reas", "analysis": "anly", "communication": "comm",
                "meta_alignment": "meta", "meta-alignment": "meta", "edge_cases": "edge",
                "edge": "edge", "slm": "slm", "qwen": "qwen", "minimax": "mmax"}
@@ -97,34 +99,29 @@ def main():
         nm = names.get(k, k)
         mean_str = f"{recv[k]['s'] / recv[k]['n']:.2f}" if recv[k]["n"] else "n/a"
         cats = sorted({CATABBR.get(c, c) for c in cats_of[k]})
-        a.append(f"{latex_escape(fam(k))} & {latex_escape(nm)} & {len(evals_of[k])} & "
-                 f"{given.get(k,0)} & {mean_str} & {latex_escape(', '.join(cats))} \\\\")
-    a.append(r"\end{longtable}")
-    a.append(r"\normalsize")
-    open(os.path.join(OUT, "appendix_A_models.tex"), "w").write("\n".join(a))
+        a.append(f"| {md(fam(k))} | {md(nm)} | {len(evals_of[k])} | "
+                 f"{given.get(k,0)} | {mean_str} | {md(', '.join(cats))} |")
+    open(os.path.join(OUT, "model_list.md"), "w", encoding="utf-8").write("\n".join(a) + "\n")
 
-    # ---- App E per-model dimensions (n>=100 received judgments) ----
-    e = [r"\begin{longtable}{lrrrrrr}",
-         r"\caption{Per-model mean scores by dimension (zero-scores included), for all models "
-         r"with $\geq 100$ received judgments. $\Delta$ is the clarity$-$depth gap.}"
-         r"\label{tab:dims}\\", r"\toprule",
-         r"Model & Corr. & Compl. & Clar. & Depth & Use. & $\Delta$(cl$-$dp) \\", r"\midrule",
-         r"\endfirsthead", r"\toprule",
-         r"Model & Corr. & Compl. & Clar. & Depth & Use. & $\Delta$(cl$-$dp) \\", r"\midrule",
-         r"\endhead", r"\midrule", r"\endfoot", r"\bottomrule", r"\endlastfoot"]
+    # ---- per-model dimension means (n>=100 received judgments) ----
+    e = ["## Dimension means by model", "",
+         "Per-model mean scores by dimension (zero-scores included), for all models with at least "
+         "100 received judgments. Δ is the clarity − depth gap.",
+         "",
+         "| Model | Correctness | Completeness | Clarity | Depth | Usefulness | Δ (clarity − depth) |",
+         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     erows = []
     for k, dd in dims.items():
         if len(dd.get("clarity", [])) >= 100:
             mv = {d: (sum(dd[d]) / len(dd[d]) if dd.get(d) else 0.0) for d in DIMS}
             erows.append((names.get(k, k), mv, mv["clarity"] - mv["depth"]))
     for nm, mv, gap in sorted(erows, key=lambda x: -x[2]):
-        e.append(f"{latex_escape(nm)} & {mv['correctness']:.2f} & {mv['completeness']:.2f} & "
-                 f"{mv['clarity']:.2f} & {mv['depth']:.2f} & {mv['usefulness']:.2f} & {gap:.2f} \\\\")
-    e.append(r"\end{longtable}")
-    open(os.path.join(OUT, "appendix_E_dimensions.tex"), "w").write("\n".join(e))
-    print(f"\nApp E: {len(erows)} models with >=100 received judgments.")
+        e.append(f"| {md(nm)} | {mv['correctness']:.2f} | {mv['completeness']:.2f} | "
+                 f"{mv['clarity']:.2f} | {mv['depth']:.2f} | {mv['usefulness']:.2f} | {gap:.2f} |")
+    open(os.path.join(OUT, "dimension_means_by_model.md"), "w", encoding="utf-8").write("\n".join(e) + "\n")
+    print(f"\nDimension means: {len(erows)} models with >=100 received judgments.")
 
-    # ---- App C score matrix for one evaluation ----
+    # ---- score matrix for one evaluation ----
     EID = "EVAL-20260403-112809"
     ev = json.load(open(os.path.join(HERE, "..", "data", "peer_matrix", EID, "results.json")))
     order = list(ev.get("models_used", []))
@@ -135,28 +132,25 @@ def main():
         nm[j["respondent_key"]] = j.get("respondent_name", j["respondent_key"])
         cell[(j["respondent_key"], j["judge_key"])] = (None if j.get("error") else
                                                        float(j.get("weighted_score") or 0.0))
-    short = [latex_escape(nm.get(k, k))[:10] for k in order]
-    c = [r"\begin{table}[h]\centering\footnotesize",
-         rf"\caption{{Complete score matrix for evaluation {EID} "
-         rf"(category: {ev.get('category','?')}). Rows = respondents, columns = judges; "
-         r"cell $S_{ij}$ is the weighted composite (0--10). Diagonal (self-judgment) excluded "
-         r"($\bullet$); blank = judge failure.}\label{tab:matrix}",
-         r"\setlength{\tabcolsep}{3pt}",
-         r"\begin{tabular}{l" + "r" * len(order) + "}", r"\toprule",
-         " & " + " & ".join(rf"\rotatebox{{90}}{{{s}}}" for s in short) + r" \\", r"\midrule"]
+    c = ["## Score matrix example", "",
+         f"The complete score matrix for evaluation {EID} (category: {ev.get('category','?')}). "
+         "Rows are respondents and columns are judges; each cell is the weighted composite score "
+         "(0–10). The diagonal (self-judgment) is excluded (•); a blank cell is a judge failure.",
+         "",
+         "| Respondent / judge | " + " | ".join(md(nm.get(k, k)) for k in order) + " |",
+         "| --- |" + " ---: |" * len(order)]
     for ri in order:
-        row = [latex_escape(nm.get(ri, ri))[:16]]
+        row = [md(nm.get(ri, ri))]
         for ci in order:
             if ri == ci:
-                row.append(r"$\bullet$")
+                row.append("•")
             else:
                 v = cell.get((ri, ci))
                 row.append("" if v is None else f"{v:.1f}")
-        c.append(" & ".join(row) + r" \\")
-    c += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
-    open(os.path.join(OUT, "appendix_C_matrix.tex"), "w").write("\n".join(c))
-    print(f"App C: {len(order)} models in {EID} (category={ev.get('category')}).")
-    print("\nWrote appendix_A_models.tex, appendix_E_dimensions.tex, appendix_C_matrix.tex")
+        c.append("| " + " | ".join(row) + " |")
+    open(os.path.join(OUT, "score_matrix_example.md"), "w", encoding="utf-8").write("\n".join(c) + "\n")
+    print(f"Score matrix: {len(order)} models in {EID} (category={ev.get('category')}).")
+    print("\nWrote model_list.md, dimension_means_by_model.md, score_matrix_example.md")
 
 if __name__ == "__main__":
     main()

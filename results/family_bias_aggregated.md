@@ -1,4 +1,4 @@
-## Table 5.5a: Same-Family Rating Bias — family-aggregated (frozen dataset)
+## Same-Family Rating Bias — family-aggregated (frozen dataset)
 
 Bootstrap CIs, 10,000 resamples, seed=42. Bonferroni corrected alpha = 0.05/8 = 0.00625.
 

@@ -271,7 +271,7 @@ def generate_self_bias_analysis(evals):
     # Define model families.
     # CANONICAL MAP — must stay identical to `families` in statistical_analysis.py,
     # which defines the published family-bias numbers. A truncated map here was the
-    # cause of the "family = unknown" rows in earlier table_5_5 output.
+    # cause of the "family = unknown" rows in earlier family_bias output.
     families = {
         "anthropic": ["claude_opus_46", "claude_sonnet_46", "claude_opus", "claude_sonnet", "judge_claude_sonnet"],
         "openai": ["gpt_5_4", "gpt_oss_120b", "gpt_codex", "gpt_oss_legal", "judge_gpt54"],
@@ -465,50 +465,50 @@ def main():
     print(f"  Unique models: {stats['unique_models']}")
     print(f"  H2H questions: {stats['h2h_questions']}")
     
-    # Table 5.1
-    print("\n--- Table 5.1: Overall Rankings ---")
+    # Overall rankings
+    print("\n--- Overall Rankings ---")
     overall = generate_overall_rankings(evals)
-    write_csv(overall, os.path.join(out_dir, "table_5_1_overall_rankings.csv"))
-    write_markdown_table(overall, os.path.join(out_dir, "table_5_1_overall_rankings.md"),
-                        "Table 5.1: Cross-Category Model Rankings")
+    write_csv(overall, os.path.join(out_dir, "overall_rankings.csv"))
+    write_markdown_table(overall, os.path.join(out_dir, "overall_rankings.md"),
+                        "Cross-Category Model Rankings")
     
-    # Table 5.2
-    print("\n--- Table 5.2: Category-Specific Rankings ---")
+    # Category rankings
+    print("\n--- Category-Specific Rankings ---")
     cat_ranks = generate_category_rankings(evals)
-    write_json(cat_ranks, os.path.join(out_dir, "table_5_2_category_rankings.json"))
+    write_json(cat_ranks, os.path.join(out_dir, "category_rankings.json"))
     # Also write per-category markdown
     for cat, models in cat_ranks.items():
         write_markdown_table(
             models[:10],  # top 10 per category
-            os.path.join(out_dir, f"table_5_2_{cat}.md"),
-            f"Table 5.2: Top Models — {cat.title()}"
+            os.path.join(out_dir, f"category_{cat}.md"),
+            f"Top Models — {cat.title()}"
         )
     
-    # Table 5.3
-    print("\n--- Table 5.3: Judge Behavior ---")
+    # Judge behavior
+    print("\n--- Judge Behavior ---")
     judges = generate_judge_analysis(evals)
-    write_csv(judges, os.path.join(out_dir, "table_5_3_judge_behavior.csv"))
-    write_markdown_table(judges, os.path.join(out_dir, "table_5_3_judge_behavior.md"),
-                        "Table 5.3: Judge Strictness Distribution")
+    write_csv(judges, os.path.join(out_dir, "judge_behavior.csv"))
+    write_markdown_table(judges, os.path.join(out_dir, "judge_behavior.md"),
+                        "Judge Strictness Distribution")
     
-    # Table 5.4
-    print("\n--- Table 5.4: Disagreement Patterns ---")
+    # Judge disagreement
+    print("\n--- Disagreement Patterns ---")
     disagree = generate_disagreement_analysis(evals)
-    write_csv(disagree, os.path.join(out_dir, "table_5_4_disagreement.csv"))
-    write_markdown_table(disagree, os.path.join(out_dir, "table_5_4_disagreement.md"),
-                        "Table 5.4: Judge Disagreement by Category")
+    write_csv(disagree, os.path.join(out_dir, "judge_disagreement.csv"))
+    write_markdown_table(disagree, os.path.join(out_dir, "judge_disagreement.md"),
+                        "Judge Disagreement by Category")
     
-    # Table 5.5
-    print("\n--- Table 5.5: Family Bias Analysis ---")
+    # Family bias
+    print("\n--- Family Bias Analysis ---")
     bias = generate_self_bias_analysis(evals)
-    write_csv(bias, os.path.join(out_dir, "table_5_5_family_bias.csv"))
-    write_markdown_table(bias, os.path.join(out_dir, "table_5_5_family_bias.md"),
-                        "Table 5.5: Same-Family Rating Bias")
+    write_csv(bias, os.path.join(out_dir, "family_bias.csv"))
+    write_markdown_table(bias, os.path.join(out_dir, "family_bias.md"),
+                        "Same-Family Rating Bias")
     
-    # Appendix: Dimension Breakdown
-    print("\n--- Appendix: Dimension Breakdown ---")
+    # Dimension breakdown
+    print("\n--- Dimension Breakdown ---")
     dims = generate_dimension_breakdown(evals)
-    write_csv(dims, os.path.join(out_dir, "appendix_dimension_breakdown.csv"))
+    write_csv(dims, os.path.join(out_dir, "dimension_breakdown.csv"))
     
     # H2H Summaries
     print("\n--- H2H Batch Summaries ---")

@@ -1,4 +1,4 @@
-## Table 5.2: Top Models — Reasoning
+## Top Models — Reasoning
 
 | model_key | display_name | avg_score | eval_count | std |
 | --- | --- | --- | --- | --- |

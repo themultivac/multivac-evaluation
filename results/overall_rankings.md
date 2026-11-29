@@ -1,4 +1,4 @@
-## Table 5.1: Cross-Category Model Rankings
+## Cross-Category Model Rankings
 
 | model_key | display_name | avg_score | median_score | std_score | evaluations | avg_rank | wins_rank1 | top3_finishes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
