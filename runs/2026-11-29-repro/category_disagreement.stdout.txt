@@ -1,0 +1,14 @@
+category            mean SD  median SD   n_resp
+code                  1.269      1.081      480
+edge_cases            1.033      0.665       99
+reasoning             0.993      0.612      429
+minimax               0.901      0.695       77
+slm                   0.888      0.602      129
+analysis              0.799      0.572      483
+qwen                  0.725      0.562       73
+communication         0.724      0.542      479
+meta_alignment        0.632      0.529      431
+
+code = 1.269,  meta_alignment = 0.632,  ratio = 2.01x
+
+Wrote /Users/multivac/Desktop/Mac_Multivac/Hub/multivac-evaluation/scripts/../paper_tables/category_disagreement.json

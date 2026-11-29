@@ -1,0 +1,52 @@
+Command: .venv/bin/python runs/2026-11-29-repro/repro.py   (cwd /Users/multivac/Desktop/Mac_Multivac/Hub/multivac-evaluation)
+Batches read: 286   stored responses: 2826   data/EVAL-* mirror: {'identical': 286}
+
+(a) scored set (error is null): 23356 judgments; zero scores: 1104; of which on stored empty responses: 1063 (96.3%); on non-empty: 41
+    positive scores on stored empty responses: 291 (83 responses), mean 5.97, median 7.85, >=9: 37, =10: 9
+
+(b) non-empty code responses that hit the budget (either signal): 255 / 461 = 55.3%
+    variant estimated_completion_only                                  249 / 461 = 54.0%
+    variant unclosed_fence_only                                        178 / 461 = 38.6%
+    variant estimated_completion_only_T2_fixed_ratio_3.72              249 / 461 = 54.0%
+    variant estimated_completion_only_dataset_wide_calibration         249 / 461 = 54.0%
+    variant either_signal_dataset_wide_calibration_T3_truncated_flag   255 / 461 = 55.3%
+
+(c) mean positive score, truncated vs intact (T3 flags):
+    code            per-response 6.931 (n=255) vs 8.698 (n=206), gap -1.768 | per-judgment 6.948 (n=2168) vs 8.692 (n=1741), gap -1.745
+    all_categories  per-response 7.770 (n=986) vs 8.880 (n=1625), gap -1.110 | per-judgment 7.771 (n=8239) vs 8.884 (n=13722), gap -1.113
+    T2 comparator (code, fence flag): 6.924 (n=178) vs 8.222 (n=283), spearman rho -0.516
+
+(d) Anthropic same-vendor effect (within-response FE):
+    all_responses          FE +0.4064  p_twoway 2.50e-17  p_judge 1.77e-19  n=21413  n_ident=482
+      LOJO sibling judges (4): worst p_twoway 7.47e-09 dropping claude_opus_46 (FE +0.372); FE range +0.372..+0.429
+      LOJO all judges    (46): worst p_twoway 7.47e-09 dropping claude_opus_46 (FE +0.372); FE range +0.372..+0.429
+    intact_responses_only  FE +0.2914  p_twoway 9.14e-07  p_judge 3.46e-07  n=13149  n_ident=293
+      LOJO sibling judges (4): worst p_twoway 1.80e-04 dropping claude_sonnet_46 (FE +0.286); FE range +0.239..+0.329
+      LOJO all judges    (46): worst p_twoway 1.80e-04 dropping claude_sonnet_46 (FE +0.286); FE range +0.239..+0.329
+
+Comparison with the 2026-08-16 audit values:
+    same     earlier 1104      this run 1104         a_zero_scores.zero_scores_in_scored_set
+    same     earlier 1063      this run 1063         a_zero_scores.zero_scores_on_stored_empty_responses
+    same     earlier 291       this run 291          a_zero_scores.positive_scores_on_stored_empty_responses.n
+    same     earlier 5.97      this run 5.97         a_zero_scores.positive_scores_on_stored_empty_responses.mean
+    same     earlier 7.85      this run 7.85         a_zero_scores.positive_scores_on_stored_empty_responses.median
+    same     earlier 37        this run 37           a_zero_scores.positive_scores_on_stored_empty_responses.n_at_least_9
+    same     earlier 9         this run 9            a_zero_scores.positive_scores_on_stored_empty_responses.n_equal_10
+    same     earlier 55.3      this run 55.31        b_code_budget.primary.share_pct
+    same     earlier 6.92      this run 6.924        c_truncated_vs_intact.t2_comparator.fence_truncated.mean
+    same     earlier 8.22      this run 8.222        c_truncated_vs_intact.t2_comparator.not_fence_truncated.mean
+    same     earlier -0.516    this run -0.5162      c_truncated_vs_intact.t2_comparator.spearman_rho
+    same     earlier 461       this run 461          c_truncated_vs_intact.t2_comparator.n_responses
+    same     earlier 21413     this run 21413        d_anthropic_same_vendor.all_responses.n_judgments
+    same     earlier 0.4064    this run 0.4064       d_anthropic_same_vendor.all_responses.fe
+    same     earlier 482       this run 482          d_anthropic_same_vendor.all_responses.n_identifying_responses
+    same     earlier 2.50e-17  this run 2.504e-17    d_anthropic_same_vendor.all_responses.p_twoway   (p_judge 1.77e-19: DIFFERENT)
+    same     earlier 7.5e-09   this run 7.472e-09    d_anthropic_same_vendor.all_responses.leave_one_judge_out.sibling_judges.worst_case_p_twoway
+    same     earlier 13149     this run 13149        d_anthropic_same_vendor.intact_responses_only.n_judgments
+    same     earlier 0.291     this run 0.2914       d_anthropic_same_vendor.intact_responses_only.fe
+    same     earlier 9.1e-07   this run 9.144e-07    d_anthropic_same_vendor.intact_responses_only.p_twoway
+    same     earlier 293       this run 293          d_anthropic_same_vendor.intact_responses_only.n_identifying_responses
+    same     earlier 1.8e-04   this run 0.0001797    d_anthropic_same_vendor.intact_responses_only.leave_one_judge_out.sibling_judges.worst_case_p_twoway
+
+git status data/ before: ''   after: ''
+Wrote runs/2026-11-29-repro/results.json (15.0s)
