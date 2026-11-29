@@ -30,6 +30,9 @@ for s in count_reconciliation participation_ranges parse_failure_analysis \
   echo "   -> scripts/$s.py"
   "$PY" "scripts/$s.py" >/dev/null
 done
+# extract_multivac_data.py reads the identical data/EVAL-* copy and data/head_to_head/
+echo "   -> evaluation_framework/extract_multivac_data.py"
+"$PY" evaluation_framework/extract_multivac_data.py data/ >/dev/null
 
 echo "== 2/2  Regenerate figures =="
 # Figure 1 is computed directly from raw (make_finding1.py); Figures 2-4 from the
