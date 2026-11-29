@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-The Multivac — Research Paper Data Extraction Pipeline
-Extracts all evaluation data from EVAL-* and H2H-BATCH-* folders,
-generates tables for Sections 5.1–5.5 of the NeurIPS paper.
+The Multivac — Data Extraction Pipeline
+Extracts all evaluation data from EVAL-* and H2H-BATCH-* folders
+and generates the analysis tables.
 
 Usage:
     python3 extract_multivac_data.py /path/to/outputs/
