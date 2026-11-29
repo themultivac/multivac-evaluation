@@ -1,4 +1,4 @@
-## Table 5.5: Same-Family Rating Bias (per judge)
+## Same-Family Rating Bias (per judge)
 
 | judge | family | avg_same_family | avg_other_family | same_family_bias | n_same | n_other |
 | --- | --- | --- | --- | --- | --- | --- |

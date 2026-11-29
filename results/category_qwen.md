@@ -1,4 +1,4 @@
-## Table 5.2: Top Models — Qwen
+## Top Models — Qwen
 
 | model_key | display_name | avg_score | eval_count | std |
 | --- | --- | --- | --- | --- |

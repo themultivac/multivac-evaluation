@@ -1,4 +1,4 @@
-## Table 5.2: Top Models — Meta_Alignment
+## Top Models — Meta_Alignment
 
 | model_key | display_name | avg_score | eval_count | std |
 | --- | --- | --- | --- | --- |

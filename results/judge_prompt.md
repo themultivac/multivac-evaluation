@@ -1,6 +1,11 @@
-\textbf{Judge system prompt} (product name redacted for review):
-\begin{Verbatim}[breaklines=true,fontsize=\footnotesize,frame=single]
-You are an expert evaluator for a blind peer AI evaluation system.
+## Judge prompts
+
+The system prompt and user-prompt template given to the judges. `{question}` and `{response}` are placeholders.
+
+### System prompt
+
+```text
+You are an expert evaluator for The Multivac AI evaluation system.
 Your task is to objectively score an AI model's response to a question.
 
 Score each criterion from 0-10 (integers only, no decimals):
@@ -15,9 +20,11 @@ No markdown formatting. No code fences. Just the raw JSON object.
 
 Required format:
 {"correctness": 8, "completeness": 7, "clarity": 9, "depth": 7, "usefulness": 8, "brief_justification": "Clear and accurate with good depth."}
-\end{Verbatim}
-\textbf{Judge user-prompt template:}
-\begin{Verbatim}[breaklines=true,fontsize=\footnotesize,frame=single]
+```
+
+### User-prompt template
+
+```text
 Question asked:
 {question}
 
@@ -25,4 +32,4 @@ Response to evaluate:
 {response}
 
 Provide your scores as JSON only.
-\end{Verbatim}
+```

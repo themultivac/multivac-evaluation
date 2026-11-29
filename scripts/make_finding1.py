@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Finding 1 under the settled definitions (collapse + zeros-included + question-clustered):
-  (1) per-category difference-test table  -> results/finding1_percategory.tex
+  (1) per-category difference-test table  -> results/finding1_percategory.md
   (2) aggregation-ladder figure            -> results/fig_ranks_naive_vs_bt.{pdf,png}
 No API calls -- frozen data only."""
 import json, glob, os, sys
@@ -34,21 +34,23 @@ def pool_diff(q2groups, thr=10):
 def main():
     catq, modelcats = load()
     # ---------- (1) per-category difference-test table ----------
-    rows = [r"\begin{table}[h]\centering\small",
-            r"\caption{Per-category Bradley--Terry winner vs.\ runner-up, question-clustered bootstrap. "
-            r"``Win vs.\ 2nd'' is the top model's pairwise win probability over second place; the difference CI is the "
-            r"95\% interval on that win probability. No pool has a separated winner---every interval spans 50\%.}",
-            r"\label{tab:percat}", r"\begin{tabular}{llrrl}", r"\toprule",
-            r"Pool & Winner (2nd) & Win vs.\ 2nd & 95\% CI on win & Separated? \\", r"\midrule"]
+    rows = ["## Finding 1 by category", "",
+            "Per-category Bradley–Terry winner vs. runner-up, question-clustered bootstrap. "
+            "\"Win vs. 2nd\" is the top model's pairwise win probability over second place; the "
+            "difference CI is the 95% interval on that win probability. No pool has a separated "
+            "winner: every interval spans 50%.",
+            "",
+            "| Pool | Winner (2nd) | Win vs. 2nd | 95% CI on win | Separated? |",
+            "| --- | --- | ---: | --- | --- |"]
     nsep = 0
     for cat in ["code", "reasoning", "analysis", "communication", "meta_alignment", "edge_cases", "minimax", "qwen", "slm"]:
         w, r2, ab, gap, ci, sep = pool_diff(catq[cat])
         nsep += sep
-        rows.append(f"{LAB[cat]} & {w} ({r2}) & {wp(gap)*100:.0f}\\% & "
-                    f"[{wp(ci[0])*100:.0f}\\%, {wp(ci[1])*100:.0f}\\%] & {'yes' if sep else 'no'} \\\\")
-    rows += [r"\midrule", rf"\multicolumn{{5}}{{l}}{{Separated winners: {nsep} of 9 pools}} \\",
-             r"\bottomrule", r"\end{tabular}", r"\end{table}"]
-    open(os.path.join(os.path.dirname(__file__), "..", "results", "finding1_percategory.tex"), "w").write("\n".join(rows))
+        rows.append(f"| {LAB[cat]} | {w} ({r2}) | {wp(gap)*100:.0f}% | "
+                    f"[{wp(ci[0])*100:.0f}%, {wp(ci[1])*100:.0f}%] | {'yes' if sep else 'no'} |")
+    rows += ["", f"Separated winners: {nsep} of 9 pools."]
+    open(os.path.join(os.path.dirname(__file__), "..", "results", "finding1_percategory.md"), "w",
+         encoding="utf-8").write("\n".join(rows) + "\n")
     print(f"per-category table written; separated winners = {nsep}/9")
 
     # ---------- (2) aggregation ladder ----------
