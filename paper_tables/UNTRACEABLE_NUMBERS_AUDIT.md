@@ -69,10 +69,7 @@ framing makes the claim defensible. **Kept, now traceable.**
 ---
 
 ## E. Internal working notes still carrying old counts (not published; left as-is)
-- `ADR029_Multivac_Paper_Resubmission_Strategy.md`
-- `inventory_for_resume.md`
-- `Multivac/v5/multivac_v5/post_freeze_summary.md`, `outputs/extract_inventory.py`
-- `multivac-app/AUDIT_REPORT.md` (historical audit report)
+- Private working notes outside this repository (names omitted).
 
 Not corrected because they are personal/working artifacts, not published surfaces. Flag if you
 want them swept too.
