@@ -1,7 +1,7 @@
 # Judgment-count reconciliation: 27,540 / 22,254 / 23,356
 
 **Date:** 2026-07-13 · **Script:** `scripts/count_reconciliation.py` · **Data:** frozen 286-eval set (no API calls)
-Every number below is emitted by that script (`paper_tables/count_reconciliation.json`).
+Every number below is emitted by that script (`results/count_reconciliation.json`).
 
 ## The conflict
 

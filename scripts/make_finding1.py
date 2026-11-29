@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finding 1 under the settled definitions (collapse + zeros-included + question-clustered):
-  (1) per-category difference-test table  -> paper_tables/finding1_percategory.tex
-  (2) aggregation-ladder figure            -> paper_tables/fig_ranks_naive_vs_bt.{pdf,png}
+  (1) per-category difference-test table  -> results/finding1_percategory.tex
+  (2) aggregation-ladder figure            -> results/fig_ranks_naive_vs_bt.{pdf,png}
 No API calls -- frozen data only."""
 import json, glob, os, sys
 from collections import defaultdict
@@ -48,7 +48,7 @@ def main():
                     f"[{wp(ci[0])*100:.0f}\\%, {wp(ci[1])*100:.0f}\\%] & {'yes' if sep else 'no'} \\\\")
     rows += [r"\midrule", rf"\multicolumn{{5}}{{l}}{{Separated winners: {nsep} of 9 pools}} \\",
              r"\bottomrule", r"\end{tabular}", r"\end{table}"]
-    open(os.path.join(os.path.dirname(__file__), "..", "paper_tables", "finding1_percategory.tex"), "w").write("\n".join(rows))
+    open(os.path.join(os.path.dirname(__file__), "..", "results", "finding1_percategory.tex"), "w").write("\n".join(rows))
     print(f"per-category table written; separated winners = {nsep}/9")
 
     # ---------- (2) aggregation ladder ----------
@@ -103,7 +103,7 @@ def main():
     ax.set_xticks([0, 1, 2]); ax.set_xticklabels(["Naive mean\n(leniency)", "Leniency-adjusted\nBT", "Exposure-restricted\nBT (≥3 cat)"], fontsize=10)
     ax.set_ylabel("Rank"); [ax.spines[s].set_visible(False) for s in ("top", "right")]; ax.tick_params(length=0)
     fig.tight_layout()
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "fig_ranks_naive_vs_bt")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "fig_ranks_naive_vs_bt")
     fig.savefig(out + ".pdf"); fig.savefig(out + ".png", dpi=200)
     print(f"ladder written. champions: naive={champs[1]}, leniency-BT={champs[2]}, generalist={sorted(grank,key=grank.get)[0]}")
 

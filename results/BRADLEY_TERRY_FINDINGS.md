@@ -87,4 +87,4 @@ Caveat: absolute BT values are per-component (arbitrary additive constant); only
 order is meaningful. BT/MM here is the pairwise sibling of the IRT-style joint estimation in
 `within_response_bias.py`; both point the same way.
 
-Reproduce: `./.venv/bin/python scripts/bradley_terry_ranking.py` (writes `paper_tables/bradley_terry.json`).
+Reproduce: `./.venv/bin/python scripts/bradley_terry_ranking.py` (writes `results/bradley_terry.json`).

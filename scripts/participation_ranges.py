@@ -43,7 +43,7 @@ def main():
     print(f"extended (30--99):       {len(ext)} models, range {min(ext)}--{max(ext)}")
     print(f"focused batch (<30):     {len(foc)} models, range {min(foc)}--{max(foc)}")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "participation_ranges.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "participation_ranges.json")
     json.dump({"core": [min(core), max(core), len(core)], "extended": [min(ext), max(ext), len(ext)],
                "focused": [min(foc), max(foc), len(foc)],
                "per_model": {names.get(m, m): c for m, c in rows}}, open(out, "w"), indent=2)

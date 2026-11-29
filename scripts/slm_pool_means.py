@@ -49,7 +49,7 @@ def main():
     for r in sorted(rows, key=lambda x: -x["incl"]):
         print(f"{r['model']:22s} {r['excl']:>11.3f} {r['incl']:>11.3f} {100*r['refusal']:>8.1f}% {r['n']:>4d}")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "slm_pool_means.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "slm_pool_means.json")
     json.dump(rows, open(out, "w"), indent=2)
     print(f"\nWrote {out}")
 

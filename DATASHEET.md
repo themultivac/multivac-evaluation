@@ -16,7 +16,7 @@ Following Gebru et al. (2021), "Datasheets for Datasets."
 
 **What data does each instance contain?** Judge identity, respondent identity, question text, response text, five dimension scores (0–10), weighted composite score, raw judgment text, error flag.
 
-**Is any information missing?** Judgments that failed to parse into structured scores are flagged with an error field. Over the frozen dataset, the model-attributable parse-failure rate is 4.9% of attempted non-self judgments, and it is strongly systematic across judge models (χ²(49)=7122, p≈0) and categories (χ²(8)=673.1, p=4.3e-140): a few judges fail most of the time (e.g. olmo_think 85.6%, gemini_3_pro 56.0%) while others never fail. See `scripts/parse_failure_analysis.py` and `paper_tables/PARSE_FAILURE_FINDINGS.md`.
+**Is any information missing?** Judgments that failed to parse into structured scores are flagged with an error field. Over the frozen dataset, the model-attributable parse-failure rate is 4.9% of attempted non-self judgments, and it is strongly systematic across judge models (χ²(49)=7122, p≈0) and categories (χ²(8)=673.1, p=4.3e-140): a few judges fail most of the time (e.g. olmo_think 85.6%, gemini_3_pro 56.0%) while others never fail. See `scripts/parse_failure_analysis.py` and `results/PARSE_FAILURE_FINDINGS.md`.
 
 **Are there errors or sources of noise?** Two Phase 1 judgments contained scores of 100 (on a 0–10 scale) due to absent range clamping in the early parser. Both are explicitly flagged as `parse_error_excluded_score_over_10`.
 
@@ -40,7 +40,7 @@ Following Gebru et al. (2021), "Datasheets for Datasets."
 
 ## Uses
 
-**Has the dataset been used for tasks already?** Yes, for the analyses in this repository (`scripts/` and `paper_tables/`).
+**Has the dataset been used for tasks already?** Yes, for the analyses in this repository (`scripts/` and `results/`).
 
 **What other tasks could it be used for?** DPO/RLHF preference pair generation, reward model training, judge calibration research, model selection for specific task types, AI safety alignment monitoring.
 

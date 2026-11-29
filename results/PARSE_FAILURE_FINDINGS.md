@@ -1,7 +1,7 @@
 # Parse failures are systematic, not random (answers Sander #4)
 
 **Date:** 2026-07-13 (corrected) · **Script:** `scripts/parse_failure_analysis.py` · **Data:** frozen 286-eval set (no API calls)
-Every number below is emitted by that script (`paper_tables/parse_failure.json`) and was re-verified on a
+Every number below is emitted by that script (`results/parse_failure.json`) and was re-verified on a
 fresh run. This revision corrects the category χ² and rates, which were stale (pre-fix) in the prior version.
 
 ## Classification of all 27,540 slots

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate appendix content (Tables A / C / E) from the frozen peer-matrix data.
-No API calls -- frozen data only. Emits LaTeX fragments to paper_tables/ and prints
+No API calls -- frozen data only. Emits LaTeX fragments to results/ and prints
 diagnostics (distinct-family count, duplicate display names) used by the consistency read.
 """
 import json, glob, os, re
@@ -9,7 +9,7 @@ from collections import defaultdict
 
 HERE = os.path.dirname(__file__)
 DATA = sorted(glob.glob(os.path.join(HERE, "..", "data", "peer_matrix", "EVAL-*")))
-OUT = os.path.join(HERE, "..", "paper_tables")
+OUT = os.path.join(HERE, "..", "results")
 
 FAMILY = [
     ("claude", "Anthropic"), ("gpt_oss", "OpenAI"), ("gpt_codex", "OpenAI"),

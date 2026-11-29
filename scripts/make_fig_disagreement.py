@@ -2,9 +2,9 @@
 """
 Finding 3 figure (§5.4): within-response disagreement sigma by category, showing BOTH the mean
 and the median (the mean-median gap -- right-skew, extreme in edge_cases -- is part of the claim).
-Generated ENTIRELY from paper_tables/category_disagreement.json -- no hand numbers.
+Generated ENTIRELY from results/category_disagreement.json -- no hand numbers.
 
-Output: paper_tables/fig_disagreement_by_category.pdf (+ .png)
+Output: results/fig_disagreement_by_category.pdf (+ .png)
 """
 import json, os
 import matplotlib
@@ -19,7 +19,7 @@ LABEL = {"code": "code", "edge_cases": "edge cases", "reasoning": "reasoning", "
 
 
 def main():
-    d = json.load(open(os.path.join(HERE, "..", "paper_tables", "category_disagreement.json")))
+    d = json.load(open(os.path.join(HERE, "..", "results", "category_disagreement.json")))
     mean = d["per_category_mean_sd"]; med = d["per_category_median_sd"]
     cats = sorted(mean, key=lambda c: -mean[c])       # order by mean disagreement
     y = np.arange(len(cats))
@@ -43,7 +43,7 @@ def main():
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     fig.tight_layout()
-    out = os.path.join(HERE, "..", "paper_tables", "fig_disagreement_by_category")
+    out = os.path.join(HERE, "..", "results", "fig_disagreement_by_category")
     fig.savefig(out + ".pdf"); fig.savefig(out + ".png", dpi=200)
     print("Wrote", out + ".pdf")
     print("code:", round(mean["code"],3), "meta:", round(mean["meta_alignment"],3),

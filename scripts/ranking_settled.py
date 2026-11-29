@@ -4,7 +4,7 @@ Settled ranking pipeline (Phase A decisions):
   A1  collapse duplicate display names -> rank distinct MODELS, not registry keys
   A2  zeros-INCLUDED Bradley-Terry for ranks, CIs, figures
   A3  bootstrap resampled at the QUESTION level (66 questions repeat)
-Writes paper_tables/ranking_settled.json consumed by the figures and tables.
+Writes results/ranking_settled.json consumed by the figures and tables.
 No API calls -- frozen data only.
 """
 import json, glob, os, random
@@ -140,9 +140,9 @@ def main():
                       "small": len([m for m in small if m in bt]), "excluded": excluded},
            "bt": bt, "frontier_order": order, "frank": frank, "naive": naive, "nrank": nrank,
            "boot_question": bq, "boot_comparison": bc}
-    json.dump(out, open(os.path.join(os.path.dirname(__file__), "..", "paper_tables",
+    json.dump(out, open(os.path.join(os.path.dirname(__file__), "..", "results",
                                       "ranking_settled.json"), "w"), indent=2)
-    print("\nWrote paper_tables/ranking_settled.json")
+    print("\nWrote results/ranking_settled.json")
 
 
 if __name__ == "__main__":

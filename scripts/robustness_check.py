@@ -12,7 +12,7 @@ We drop every judge whose parse-failure rate > 30% (n >= 20) and re-run:
   B. the Bradley-Terry per-category winners
 comparing FULL vs FILTERED. Stable => the corrections are not artifacts of the bad judges.
 
-No API calls -- pure re-analysis. Reads paper_tables/parse_failure.json for the drop list.
+No API calls -- pure re-analysis. Reads results/parse_failure.json for the drop list.
 """
 
 import json
@@ -30,7 +30,7 @@ MIN_N = 20
 
 
 def high_failure_judges():
-    pf = json.load(open(os.path.join(HERE, "..", "paper_tables", "parse_failure.json")))
+    pf = json.load(open(os.path.join(HERE, "..", "results", "parse_failure.json")))
     drop = {r["judge"]: r["rate"] for r in pf["judge_chi2"]["rows"]
             if r["rate"] > FAIL_THRESHOLD and r["n"] >= MIN_N}
     return drop

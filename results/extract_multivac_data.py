@@ -8,7 +8,7 @@ Usage:
     python3 extract_multivac_data.py /path/to/outputs/
     
 Outputs:
-    paper_tables/  directory with CSVs and markdown tables
+    results/       directory with CSVs and markdown tables
 """
 
 import json
@@ -430,7 +430,7 @@ def main():
         sys.exit(1)
     
     outputs_dir = sys.argv[1]
-    out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paper_tables")
+    out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
     os.makedirs(out_dir, exist_ok=True)
     
     print("=" * 60)

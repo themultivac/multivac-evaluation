@@ -32,11 +32,11 @@ plus 2 pre-clamp score>10 rows), which is the figure previously published as
 To reproduce the paper's empirical numbers, run:
 
 ```bash
-cd ../paper_tables
+cd ../results
 python extract_multivac_data.py ../data/
 ```
 
-The script writes summary statistics to `paper_tables/dataset_stats.json`.
+The script writes summary statistics to `results/dataset_stats.json`.
 Expected values:
 
 | Metric                       | Value  |

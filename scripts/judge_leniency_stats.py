@@ -52,7 +52,7 @@ def main():
     print(f"lowest SD (most compressed): {sds[0][0]} = {sds[0][2]:.2f}")
     print(f"highest SD (most variable):  {sds[-1][0]} = {sds[-1][2]:.2f}")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "judge_leniency_stats.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "judge_leniency_stats.json")
     json.dump({"judges": [{"name": n, "mean_given": m, "sd": s, "n": c} for n, m, s, c in rows],
                "leniency_spread": max(means) - min(means)}, open(out, "w"), indent=2)
     print(f"\nWrote {out}")

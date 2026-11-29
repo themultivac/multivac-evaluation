@@ -1,7 +1,7 @@
 # Within-response same-family bias — strict-within FE, judge-clustered
 
 **Date:** 2026-07-13 (corrected) · **Script:** `scripts/within_response_bias.py` · **Data:** frozen 286-eval set (no API calls)
-Every number below is emitted by that script (`paper_tables/within_response_bias.json`). This revision
+Every number below is emitted by that script (`results/within_response_bias.json`). This revision
 **supersedes** the earlier random-intercept-only writeup, which overstated significance.
 
 > **Spec & status (added 2026-07-24).** This is a dated record of the **judge-clustered** (one-way,
