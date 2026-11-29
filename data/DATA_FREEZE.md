@@ -48,10 +48,9 @@ values:
 | Judge failures (parse/API)   |  1,403 |
 | Evaluation batches           |    286 |
 
-The older `extract_multivac_data.py` (in `results/` and `evaluation_framework/`)
-predates the 13 July 2026 count correction: its `valid_judgments` (22,254) and
-`self_excluded` (5,286) fields use the old definitions. Use
-`count_reconciliation.py` for these counts.
+To reproduce the question, model and pool counts as well (198, 55 and 9), run
+`python evaluation_framework/extract_multivac_data.py data/`. It writes them,
+with the counts above, to `results/dataset_stats.json`.
 
 ## Scope
 

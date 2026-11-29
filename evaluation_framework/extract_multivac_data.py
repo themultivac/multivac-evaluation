@@ -5,10 +5,10 @@ Extracts all evaluation data from EVAL-* and H2H-BATCH-* folders
 and generates the analysis tables.
 
 Usage:
-    python3 extract_multivac_data.py /path/to/outputs/
+    python3 evaluation_framework/extract_multivac_data.py data/   (from the repository root)
     
 Outputs:
-    results/       directory with CSVs and markdown tables
+    results/       CSVs, markdown tables and dataset_stats.json
 """
 
 import json
@@ -59,15 +59,17 @@ def load_h2h_data(outputs_dir):
     h2h_questions = []
     h2h_summaries = []
     
+    # The head-to-head batches the tables were built from are in head_to_head/.
+    # Later batches at the top level of data/ (e.g. OPUS47-H2H-20260416) are not counted.
+    h2h_root = os.path.join(outputs_dir, "head_to_head")
     h2h_dirs = sorted([
-        d for d in os.listdir(outputs_dir)
-        if ("H2H" in d or "BATCH" in d) and os.path.isdir(os.path.join(outputs_dir, d))
-        and not d.startswith("EVAL-")
+        d for d in os.listdir(h2h_root)
+        if os.path.isdir(os.path.join(h2h_root, d))
     ])
-    print(f"Found {len(h2h_dirs)} H2H/BATCH directories")
-    
+    print(f"Found {len(h2h_dirs)} H2H/BATCH directories in head_to_head/")
+
     for hd in h2h_dirs:
-        hpath = os.path.join(outputs_dir, hd)
+        hpath = os.path.join(h2h_root, hd)
         for fname in sorted(os.listdir(hpath)):
             fpath = os.path.join(hpath, fname)
             if not fname.endswith(".json"):
@@ -359,30 +361,46 @@ def generate_dimension_breakdown(evals):
 # DATASET STATISTICS (for Section 4)
 # ─────────────────────────────────────────────
 def generate_dataset_stats(evals, h2h_questions, h2h_summaries):
-    """Summary statistics for the paper."""
+    """Summary statistics for the frozen dataset.
+
+    Judgment counts follow scripts/count_reconciliation.py: parsed = no error;
+    usable-scored = parsed with weighted_score > 0; self-excluded = the
+    self_judgment_excluded error; genuine failures = every other error.
+    """
     categories = defaultdict(int)
-    total_judgments = 0
-    valid_judgments = 0
+    total_judgments = parsed = usable = self_excluded = 0
     models_seen = set()
     questions_seen = set()
-    
+
     for ev in evals:
         cat = ev.get("category", "unknown")
         categories[cat] += 1
         questions_seen.add(ev.get("question_id", ""))
         for m in ev.get("models_used", []):
             models_seen.add(m)
-        meta = ev.get("meta_analysis", {})
-        total_judgments += meta.get("total_judgments", 0)
-        valid_judgments += meta.get("valid_judgments", 0)
-    
+        for j in ev.get("judgments", []):
+            total_judgments += 1
+            e, ws = j.get("error"), j.get("weighted_score")
+            if e is None:
+                parsed += 1
+                if ws and ws > 0:
+                    usable += 1
+            elif e == "self_judgment_excluded":
+                self_excluded += 1
+
     return {
         "total_peer_matrix_evals": len(evals),
         "unique_questions": len(questions_seen),
         "categories": dict(categories),
         "total_judgments": total_judgments,
-        "valid_judgments": valid_judgments,
-        "self_excluded": total_judgments - valid_judgments,
+        "parsed_judgments": parsed,
+        "usable_scored_judgments": usable,
+        "self_excluded": self_excluded,
+        "genuine_failures": total_judgments - parsed - self_excluded,
+        "valid_judgments": usable,
+        "_note": ("Corrected 2026-07-13: prior 'valid_judgments':22254 was meta_analysis.valid "
+                  "(=usable-scored 22252 + 2 pre-clamp); prior 'self_excluded':5286 was the mis"
+                  'labelled complement 27540-22254. Real self-exclusions = 2781. See scripts/count_reconciliation.py.'),
         "unique_models": len(models_seen),
         "models": sorted(models_seen),
         "h2h_questions": len(h2h_questions),
@@ -426,15 +444,16 @@ def write_json(data, path):
 # ─────────────────────────────────────────────
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python3 extract_multivac_data.py /path/to/outputs/")
+        print("Usage: python3 evaluation_framework/extract_multivac_data.py data/")
         sys.exit(1)
     
     outputs_dir = sys.argv[1]
-    out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+    # the repository's results/ folder, wherever the script is run from
+    out_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
     os.makedirs(out_dir, exist_ok=True)
     
     print("=" * 60)
-    print("THE MULTIVAC — Paper Data Extraction Pipeline")
+    print("THE MULTIVAC — Data Extraction Pipeline")
     print("=" * 60)
     
     # Load data
@@ -454,14 +473,17 @@ def main():
     print("=" * 60)
     
     # Dataset stats
-    print("\n--- Dataset Statistics (Section 4) ---")
+    print("\n--- Dataset Statistics ---")
     stats = generate_dataset_stats(evals, h2h_questions, h2h_summaries)
     write_json(stats, os.path.join(out_dir, "dataset_stats.json"))
     print(f"  Peer matrix evals: {stats['total_peer_matrix_evals']}")
     print(f"  Unique questions: {stats['unique_questions']}")
     print(f"  Categories: {stats['categories']}")
     print(f"  Total judgments: {stats['total_judgments']}")
-    print(f"  Valid judgments (self-excluded): {stats['valid_judgments']}")
+    print(f"  Parsed judgments: {stats['parsed_judgments']}")
+    print(f"  Usable-scored judgments: {stats['usable_scored_judgments']}")
+    print(f"  Self-excluded: {stats['self_excluded']}")
+    print(f"  Genuine failures: {stats['genuine_failures']}")
     print(f"  Unique models: {stats['unique_models']}")
     print(f"  H2H questions: {stats['h2h_questions']}")
     
@@ -503,7 +525,7 @@ def main():
     bias = generate_self_bias_analysis(evals)
     write_csv(bias, os.path.join(out_dir, "family_bias.csv"))
     write_markdown_table(bias, os.path.join(out_dir, "family_bias.md"),
-                        "Same-Family Rating Bias")
+                        "Same-Family Rating Bias (per judge)")
     
     # Dimension breakdown
     print("\n--- Dimension Breakdown ---")
