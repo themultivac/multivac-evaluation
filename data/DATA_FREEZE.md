@@ -29,15 +29,15 @@ plus 2 pre-clamp score>10 rows), which is the figure previously published as
 
 ## Reproduction
 
-To reproduce these numbers, run:
+To reproduce these numbers, run from the repository root:
 
 ```bash
-cd ../results
-python extract_multivac_data.py ../data/
+python scripts/count_reconciliation.py
 ```
 
-The script writes summary statistics to `results/dataset_stats.json`.
-Expected values:
+It recounts every judgment slot from the `results.json` files, prints the
+full breakdown, and writes `results/count_reconciliation.json`. Expected
+values:
 
 | Metric                       | Value  |
 | ---------------------------- | ------ |
@@ -47,9 +47,11 @@ Expected values:
 | Self-excluded (diagonal)     |  2,781 |
 | Judge failures (parse/API)   |  1,403 |
 | Evaluation batches           |    286 |
-| Unique questions             |    198 |
-| Unique models                |     55 |
-| Category pools               |      9 |
+
+The older `extract_multivac_data.py` (in `results/` and `evaluation_framework/`)
+predates the 13 July 2026 count correction: its `valid_judgments` (22,254) and
+`self_excluded` (5,286) fields use the old definitions. Use
+`count_reconciliation.py` for these counts.
 
 ## Scope
 
