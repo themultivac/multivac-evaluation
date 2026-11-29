@@ -119,7 +119,7 @@ def main():
     print("naive(incl) = mean composite INCLUDING zero-scores;  (excl) = old scored-only mean")
     print("refusal% = share of received judgments that were genuine 0-scores (refused/empty/broken)")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "finding1_leaderboard.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "finding1_leaderboard.json")
     small = min(comps, key=len) if len(comps) > 1 else []
     json.dump({
         "rows": rows,                                   # one row per registry key (55 -> 50 with n>=30)

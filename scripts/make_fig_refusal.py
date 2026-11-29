@@ -2,9 +2,9 @@
 """
 Refusal figure (§5.1): scored-only mean vs mean including non-responses, as paired bars, for
 the highest-refusal models, with the zero-refusal frontier tier as a flat control.
-Generated ENTIRELY from paper_tables/finding1_leaderboard.json -- no hand numbers.
+Generated ENTIRELY from results/finding1_leaderboard.json -- no hand numbers.
 
-Output: paper_tables/fig_refusal_paired.pdf (+ .png)
+Output: results/fig_refusal_paired.pdf (+ .png)
 """
 import json, os
 import matplotlib
@@ -17,7 +17,7 @@ CONTROL = ["GPT-5.4", "Claude Opus 4.5", "Claude Sonnet 4.5", "Grok 4.1 Fast", "
 
 
 def main():
-    rows = json.load(open(os.path.join(HERE, "..", "paper_tables", "finding1_leaderboard.json")))["rows"]
+    rows = json.load(open(os.path.join(HERE, "..", "results", "finding1_leaderboard.json")))["rows"]
     by_name = {}
     for r in rows:                                    # keep the higher-n entry per display name
         if r["model"] not in by_name or r["n"] > by_name[r["model"]]["n"]:
@@ -48,7 +48,7 @@ def main():
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     fig.tight_layout()
-    out = os.path.join(HERE, "..", "paper_tables", "fig_refusal_paired")
+    out = os.path.join(HERE, "..", "results", "fig_refusal_paired")
     fig.savefig(out + ".pdf"); fig.savefig(out + ".png", dpi=200)
     print("Wrote", out + ".pdf")
     print("High-refusal:", [(r["model"], round(100*r["refusal"]), round(r["mean_excl"],2),

@@ -46,7 +46,7 @@ def main():
         print(f"{os.path.basename(b):26s} n={n:3d}  {record}")
 
     print(f"\nTotal H2H questions across {len(batches)} batches: {total_q}")
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "h2h_results.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "h2h_results.json")
     json.dump({"batches": summary, "total_questions": total_q, "n_batches": len(batches)},
               open(out, "w"), indent=2)
     print(f"Wrote {out}")

@@ -2,12 +2,12 @@
 """
 Finding 2 figure (§5.5): naive (A-B) vs corrected (strict-within FE) same-vendor estimate, per family.
 
-Paired slope plot generated ENTIRELY from paper_tables/four_cell_decomposition.json and
+Paired slope plot generated ENTIRELY from results/four_cell_decomposition.json and
 within_response_bias.json -- no hand-entered numbers. A connecting segment that crosses the
 x=0 axis is a sign flip (highlighted). Mistral does NOT cross zero (it collapses toward zero)
 and is annotated as such, per the paper.
 
-Output: paper_tables/fig_bias_naive_vs_corrected.png (+ .pdf)
+Output: results/fig_bias_naive_vs_corrected.png (+ .pdf)
 """
 
 import json
@@ -23,10 +23,10 @@ DISPLAY = {"anthropic": "Anthropic", "minimax": "MiniMax", "qwen": "Qwen", "goog
 
 
 def main():
-    fc = json.load(open(os.path.join(HERE, "..", "paper_tables", "four_cell_decomposition.json")))
+    fc = json.load(open(os.path.join(HERE, "..", "results", "four_cell_decomposition.json")))
     wr = {r["family"]: r for r in json.load(
-        open(os.path.join(HERE, "..", "paper_tables", "within_response_bias.json")))["results"]}
-    bonf = json.load(open(os.path.join(HERE, "..", "paper_tables", "within_response_bias.json")))["bonferroni_alpha"]
+        open(os.path.join(HERE, "..", "results", "within_response_bias.json")))["results"]}
+    bonf = json.load(open(os.path.join(HERE, "..", "results", "within_response_bias.json")))["bonferroni_alpha"]
 
     rows = []
     for r in fc:
@@ -80,7 +80,7 @@ def main():
     ax.grid(axis="x", color="#eee", zorder=0)
     fig.tight_layout()
 
-    out = os.path.join(HERE, "..", "paper_tables", "fig_bias_naive_vs_corrected")
+    out = os.path.join(HERE, "..", "results", "fig_bias_naive_vs_corrected")
     fig.savefig(out + ".png", dpi=200)
     fig.savefig(out + ".pdf")
     print(f"Wrote {out}.png and .pdf")

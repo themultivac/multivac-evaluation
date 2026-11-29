@@ -1,7 +1,7 @@
 # What the published same-family bias actually measures: a four-cell decomposition
 
 **Date:** 2026-07-13 · **Script:** `scripts/four_cell_decomposition.py` · **Data:** frozen 286-eval set (no API calls)
-Every number below is emitted by that script (`paper_tables/four_cell_decomposition.json`); the
+Every number below is emitted by that script (`results/four_cell_decomposition.json`); the
 strict-within FE column comes from `within_response_bias.py`.
 
 > **Spec & status (added 2026-07-24).** This is a dated record of the four-cell decomposition with the

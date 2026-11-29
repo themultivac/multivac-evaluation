@@ -6,9 +6,9 @@ What this does (all from data/peer_matrix, 286 evals):
   1. Reproduces the 8 family-aggregated bias numbers reported in the paper/post.
   2. Applies the Bonferroni correction (one-sided = published method, plus a
      two-sided sensitivity) and prints which families survive.
-  3. Rewrites paper_tables/table_5_5_family_bias.{md,csv} using the CANONICAL
+  3. Rewrites results/table_5_5_family_bias.{md,csv} using the CANONICAL
      family map, so no judge is labelled "unknown".
-  4. Writes paper_tables/table_5_5_family_bias_aggregated.md (the 8 numbers + CIs
+  4. Writes results/table_5_5_family_bias_aggregated.md (the 8 numbers + CIs
      + Bonferroni) and a top-level VERIFICATION.md documenting the reproduction.
 
 Usage:
@@ -26,7 +26,7 @@ from extract_multivac_data import (  # noqa: E402
 )
 
 DATA_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, "data", "peer_matrix")
-PT = os.path.join(REPO, "paper_tables")
+PT = os.path.join(REPO, "results")
 
 # ── 1 + 2. Aggregated family bias + Bonferroni (prints, returns structured rows) ──
 evals_sa = load_all_evals(DATA_DIR)
@@ -93,11 +93,11 @@ with open(os.path.join(REPO, "VERIFICATION.md"), "w") as f:
         f"Bonferroni (alpha = 0.05/{len(agg)} = {bonf_alpha:.5f}): "
         f"**{surv_one}/8 survive one-sided** (the published method; OpenAI fails), "
         f"**{surv_two}/8 survive two-sided** (MiniMax also drops). "
-        "See `paper_tables/table_5_5_family_bias_aggregated.md`.\n\n"
+        "See `results/table_5_5_family_bias_aggregated.md`.\n\n"
         "Note: the per-judge `table_5_5_family_bias.{md,csv}` previously showed many "
         "judges as `family = unknown` because of a truncated family map in "
         "`extract_multivac_data.py`; that map is now the canonical one shared with "
         "`statistical_analysis.py`.\n"
     )
-print("\nWrote paper_tables/table_5_5_family_bias_aggregated.md and VERIFICATION.md")
+print("\nWrote results/table_5_5_family_bias_aggregated.md and VERIFICATION.md")
 print(f"Bonferroni survival: one-sided {surv_one}/{len(agg)}, two-sided {surv_two}/{len(agg)}")

@@ -108,7 +108,7 @@ def main():
     print("  FE net    = strict-within favoritism, net of judge leniency (judge-clustered)")
     print("  driver    = the term with the largest magnitude contribution to pub(A-B)")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "four_cell_decomposition.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "four_cell_decomposition.json")
     with open(out, "w") as f:
         json.dump(rows, f, indent=2)
     print(f"\nWrote {out}")

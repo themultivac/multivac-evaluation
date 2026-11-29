@@ -18,7 +18,7 @@ mislabelled complement. Fixed in:
 - `multivac-evaluation/README.md` (overview + Key Statistics table)
 - `multivac-evaluation/DATASHEET.md`
 - `multivac-evaluation/data/DATA_FREEZE.md` (two blocks)
-- `multivac-evaluation/paper_tables/dataset_stats.json`
+- `multivac-evaluation/results/dataset_stats.json`
 - `multivac-evaluation/setup_repo_metadata.sh` (generator, 3 spots)
 - `themultivac.github.io/judges/index.html` (7 occurrences → 22,252)
 - `multivac-app/analyze_outputs.py` (paper_claims dict)

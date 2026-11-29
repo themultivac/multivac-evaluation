@@ -57,7 +57,7 @@ def main():
     n_gap_08 = sum(1 for _, g, *_ in gaps if g > 0.8)
     print(f"  models (n>=100) with clarity-depth gap > 0.8: {n_gap_08} of {len(gaps)}")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "dimension_means.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "dimension_means.json")
     json.dump({"overall_means": means,
                "top_gaps": [{"model": nm, "gap": g, "clarity": c, "depth": d} for nm, g, c, d, _ in gaps[:10]],
                "n_gap_over_0.8": n_gap_08, "n_models_ge100": len(gaps)}, open(out, "w"), indent=2)

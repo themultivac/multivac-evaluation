@@ -125,7 +125,7 @@ def main():
         for jk, n in sorted(api_by_judge.items(), key=lambda x: -x[1])[:8]:
             print(f"  {jk:22s} {n:>4d}")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "parse_failure.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "parse_failure.json")
     with open(out, "w") as f:
         json.dump({
             "classification": dict(by_kind), "total": total,

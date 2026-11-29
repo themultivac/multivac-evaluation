@@ -94,7 +94,7 @@ def main():
     print(f"  paper's '5,286 self-excluded'     : {T-b['meta_valid']}  = {b['self_excl']} self + {genuine_fail} fail + {b['zero_score']} zero-score  <-- MISLABELLED")
     print(f"  within-response analysis input    : {b['within_input']}   (score>0, non-self, both families known)")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "count_reconciliation.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "count_reconciliation.json")
     b["genuine_failures"] = genuine_fail
     with open(out, "w") as f:
         json.dump(b, f, indent=2)

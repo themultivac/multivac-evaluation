@@ -47,7 +47,7 @@ def main():
     print(f"\ncode = {d['code']:.3f},  meta_alignment = {d['meta_alignment']:.3f},  "
           f"ratio = {d['code']/d['meta_alignment']:.2f}x")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "category_disagreement.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "category_disagreement.json")
     json.dump({"per_category_mean_sd": d, "per_category_median_sd": med,
                "code_over_meta_ratio": d["code"] / d["meta_alignment"]}, open(out, "w"), indent=2)
     print(f"\nWrote {out}")

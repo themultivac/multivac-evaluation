@@ -239,7 +239,7 @@ def main():
     n_changed = sum(1 for c in naive_winners if bt_winners.get(c) != naive_winners[c])
     print(f"  pools whose winner changed under BT correction: {n_changed}/{len(naive_winners)}")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "bradley_terry.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "bradley_terry.json")
     with open(out, "w") as f:
         json.dump({"n_components": len(comps),
                    "components": [sorted(c) for c in comps],

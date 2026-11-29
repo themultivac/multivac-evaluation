@@ -240,7 +240,7 @@ def main():
     print("SE_judge/p_judge = clustered by judge_key (the level sibling-status is assigned)")
     print("n_ident = responses judged by BOTH a sibling and a non-sibling (the only ones that identify FE)")
 
-    out = os.path.join(os.path.dirname(__file__), "..", "paper_tables", "within_response_bias.json")
+    out = os.path.join(os.path.dirname(__file__), "..", "results", "within_response_bias.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as f:
         json.dump({"bonferroni_alpha": bonf, "results": rows}, f, indent=2)

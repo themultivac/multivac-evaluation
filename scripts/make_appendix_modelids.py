@@ -16,7 +16,7 @@ from collections import defaultdict
 
 HERE = os.path.dirname(__file__)
 DATA = sorted(glob.glob(os.path.join(HERE, "..", "data", "peer_matrix", "EVAL-*")))
-OUT = os.path.join(HERE, "..", "paper_tables", "appendix_G_modelids.tex")
+OUT = os.path.join(HERE, "..", "results", "appendix_G_modelids.tex")
 
 
 def esc(s):
