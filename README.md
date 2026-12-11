@@ -2,6 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+> **The released dataset is now at [Yash2378/blind-peer-matrix](https://github.com/Yash2378/blind-peer-matrix).** It has the data as flat files, an audit of which results didn't hold, and the one finding that survived. Start there. This repo keeps the full development history: every commit, harness and intermediate result.
+
 ## Overview
 
 This dataset contains **27,540 LLM judgments** from a blind peer matrix evaluation of **55 frontier language models** across **286 evaluations** and **198 unique questions** in 9 category pools. Of the 27,540: **23,356 parsed successfully** and **22,252 carry a usable score** (the analysis set); **2,781** are intentional self-exclusions (the matrix diagonal) and **1,403** are judge failures (parse/API errors). To our knowledge, it is one of the largest publicly available multi-judge LLM evaluation datasets with full provenance. See `scripts/count_reconciliation.py` for the exact breakdown.
